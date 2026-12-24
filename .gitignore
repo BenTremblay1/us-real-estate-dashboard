@@ -36,6 +36,7 @@ data/04_gold/*
 # BI Exports & Scratch Outputs
 outputs/bi_exports/*
 !outputs/bi_exports/README.md
+!outputs/bi_exports/powerbi_tableau_setup.sql
 outputs/ic_memos/*
 !outputs/ic_memos/README.md
 

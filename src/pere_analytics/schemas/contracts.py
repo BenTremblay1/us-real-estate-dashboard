@@ -1,8 +1,10 @@
 """Canonical data contracts for the PERE predictive analytics lakehouse.
 
-Every public feed, vendor adapter (NCREIF, CoStar, CompStak, Moody's), and internal
-source (Yardi/MRI, ARGUS, Rent Roll, Debt Schedule) maps into these validated schemas
-so downstream models and BI/HTML outputs remain decoupled from raw vendor quirks.
+Every public feed, vendor adapter (NCREIF, CoStar, CompStak, Moody's, CMS, Census),
+and internal source (Yardi/MRI, ARGUS, Rent Roll, Debt Schedule, IC Archives,
+Storage PMS, Senior Living EHR) maps into these validated schemas so downstream
+models and BI/HTML outputs can swap synthetic data for live enterprise feeds with
+zero model rewrites.
 """
 
 from __future__ import annotations
@@ -75,25 +77,32 @@ class PropertyMaster(BaseModel):
     fund_id: str
     fund_strategy: FundStrategy
     sector: PropertySector
+    metro_name: str = Field(default="Unknown Metro")
     cbsa_code: str = Field(..., description="5-digit OMB CBSA / MSA code.")
     submarket_id: Optional[str] = None
     census_tract_fips: Optional[str] = None
     latitude: float = Field(..., ge=-90.0, le=90.0)
     longitude: float = Field(..., ge=-180.0, le=180.0)
     year_built: Optional[int] = Field(default=None, ge=1850, le=2035)
+    asset_class: str = Field(default="A", description="A | B | C")
+    gav_usd: float = Field(default=100_000_000.0, gt=0, description="Gross Asset Value ($).")
     net_rentable_sqft: Optional[float] = Field(default=None, gt=0)
     units_or_beds: Optional[int] = Field(default=None, gt=0)
     operator_id: Optional[str] = Field(
         default=None, description="External JV partner or operating manager ID."
     )
+    operator_name: Optional[str] = None
     costar_property_id: Optional[str] = None
     cms_ccn: Optional[str] = Field(
         default=None, description="CMS Certification Number for Healthcare/SNF."
     )
+    fema_hazard_score: float = Field(
+        default=35.0, ge=0.0, le=100.0, description="Composite flood/wind/wildfire risk score."
+    )
 
 
 class FinancialPeriod(PointInTimeRecord):
-    """Quarterly or monthly property financial actuals vs. budget (Yardi/MRI)."""
+    """Quarterly property financial actuals vs. budget (Yardi/MRI)."""
 
     property_master_id: str
     gross_potential_revenue: float = Field(..., ge=0)
@@ -107,6 +116,8 @@ class FinancialPeriod(PointInTimeRecord):
     noi_budget: Optional[float] = None
     noi_underwritten: Optional[float] = None
     capex_spent: float = Field(default=0.0, ge=0)
+    occupancy_rate: float = Field(default=0.92, ge=0.0, le=1.0)
+    renovated_flag: bool = Field(default=False)
 
     @property
     def total_opex(self) -> float:
@@ -176,14 +187,113 @@ class SeniorLivingFacilityMetrics(PointInTimeRecord):
 
     property_master_id: str
     operator_id: str
+    operator_name: str = Field(default="Unknown Operator")
     census_occupancy: float = Field(..., ge=0.0, le=1.0)
     revpor_monthly: float = Field(..., gt=0, description="Revenue per occupied room/unit.")
+    care_fee_capture_pct: float = Field(
+        default=0.85, ge=0.0, le=1.0, description="Billed vs. assessed resident acuity capture."
+    )
     ebitdar_margin: float = Field(..., ge=-1.0, le=1.0)
     ebitdar_coverage_ratio: Optional[float] = Field(default=None, ge=0.0)
     agency_labor_pct_of_payroll: float = Field(..., ge=0.0, le=1.0)
     rn_turnover_annualized: Optional[float] = Field(default=None, ge=0.0)
+    local_rn_wage_yoy_pct: float = Field(default=0.04)
     cms_overall_star_rating: Optional[int] = Field(default=None, ge=1, le=5)
     cms_deficiency_count_12m: Optional[int] = Field(default=None, ge=0)
+
+
+class VendorSubmarketSnapshot(PointInTimeRecord):
+    """Submarket fundamentals panel blending CoStar, CompStak, BLS QCEW, and Census."""
+
+    submarket_id: str
+    cbsa_code: str
+    metro_name: str
+    submarket_name: str
+    sector: PropertySector
+    under_construction_pct: float = Field(..., ge=0.0)
+    deliveries_pct_4q: float = Field(..., ge=0.0)
+    permits_yoy_pct: float
+    asking_rent_growth_yoy: float
+    effective_rent_growth_yoy: float
+    concession_months: float = Field(..., ge=0.0)
+    vacancy_rate: float = Field(..., ge=0.0, le=1.0)
+    market_cap_rate: float = Field(..., gt=0.0, lt=0.25)
+    qcew_sector_job_growth_yoy: float
+    senior_pop_75plus_cagr: float = Field(default=0.03)
+    housing_mobility_index: float = Field(default=100.0)
+
+
+class PublicPrivateBenchmarkPoint(PointInTimeRecord):
+    """Quarterly NCREIF vs. Public REIT & Macro leading-indicator benchmark series."""
+
+    sector: PropertySector
+    ncreif_reported_return_qtr: float
+    reit_implied_cap_rate: float = Field(..., gt=0.0, lt=0.25)
+    reit_total_return_qtr: float
+    reit_ssnoi_growth_yoy: float
+    compstak_concession_index: float
+    treasury_10y_pct: float
+    cre_sloos_tightening_net_pct: float
+    discount_to_replacement_cost_pct: float
+
+
+class LeaseRecord(BaseModel):
+    """Commercial tenant lease record powering Pillar 1 Model 1.3 (Rollover Survival)."""
+
+    lease_id: str
+    property_master_id: str
+    tenant_parent_id: str
+    tenant_name: str
+    tenant_industry: str
+    sqft: float = Field(..., gt=0)
+    pct_of_property_revenue: float = Field(..., gt=0.0, le=1.0)
+    in_place_rent_psf: float = Field(..., gt=0)
+    compstak_market_effective_rent_psf: float = Field(..., gt=0)
+    lease_expiry_date: date
+    tenant_edf_bps: float = Field(..., ge=0.0, description="Moody's Expected Default Frequency.")
+    building_obsolescence_score: float = Field(..., ge=0.0, le=100.0)
+    is_subleased_or_dark: bool = False
+
+
+class UnderwritingArchiveRecord(BaseModel):
+    """Historical IC underwriting vs. realized actuals for Pillar 4 Bias Audit."""
+
+    deal_id: str
+    property_master_id: str
+    fund_id: str
+    sector: PropertySector
+    vintage_year: int = Field(..., ge=2010, le=2030)
+    deal_team: str
+    entry_cap_rate_uw: float = Field(..., gt=0.0, lt=0.25)
+    exit_cap_rate_uw: float = Field(..., gt=0.0, lt=0.25)
+    exit_cap_rate_actual_or_mark: float = Field(..., gt=0.0, lt=0.25)
+    yr2_rent_growth_uw: float
+    yr2_rent_growth_actual: float
+    yr2_opex_growth_uw: float
+    yr2_opex_growth_actual: float
+    market_rent_surprise_pct: float
+    target_irr_uw: float
+    realized_or_projected_irr: float
+    capex_budget_usd: float = Field(..., ge=0.0)
+    capex_actual_usd: float = Field(..., ge=0.0)
+
+
+class StorageTenantCohort(PointInTimeRecord):
+    """Unit-cohort panel powering Pillar 3 Model 3.1 (Self-Storage ECRI Elasticity)."""
+
+    property_master_id: str
+    cohort_id: str
+    unit_size_band: str = Field(..., description="small_5x5 | medium_10x10 | large_10x20")
+    is_climate_controlled: bool
+    tenure_months: int = Field(..., ge=1)
+    tenant_count: int = Field(..., ge=1)
+    in_place_rate_monthly: float = Field(..., gt=0)
+    street_rate_monthly: float = Field(..., gt=0)
+    competitor_street_rate_monthly: float = Field(..., gt=0)
+    trade_area_3mi_sf_per_capita: float = Field(..., gt=0)
+    housing_mobility_score: float = Field(..., gt=0)
+    last_ecri_pct: float = Field(default=0.08)
+    observed_12m_moveout_rate: float = Field(..., ge=0.0, le=1.0)
 
 
 class MacroSeriesPoint(PointInTimeRecord):
@@ -198,6 +308,21 @@ class MacroSeriesPoint(PointInTimeRecord):
     units: str
 
 
+class ModelBacktestMetric(BaseModel):
+    """Audit record documenting out-of-time walk-forward validation performance."""
+
+    run_id: str
+    model_id: str
+    pillar: ModelPillar
+    validation_method: str
+    n_folds: int = Field(..., ge=1)
+    embargo_periods: int = Field(..., ge=0)
+    primary_metric_name: str
+    primary_metric_value: float
+    baseline_metric_value: float
+    economic_lift_summary: str
+
+
 class GoldPredictionSignal(BaseModel):
     """Single Gold-layer serving contract powering Power BI, Tableau, and HTML web apps.
 
@@ -208,8 +333,11 @@ class GoldPredictionSignal(BaseModel):
     run_id: str
     model_id: str
     pillar: ModelPillar
-    entity_type: str = Field(..., description="property | submarket | operator | fund | loan")
+    entity_type: str = Field(..., description="property | submarket | operator | fund | loan | sector")
     entity_id: str
+    entity_name: Optional[str] = None
+    fund_id: Optional[str] = None
+    sector: Optional[str] = None
     as_of_date: date
     horizon_quarters: int = Field(..., ge=0)
     metric_name: str
