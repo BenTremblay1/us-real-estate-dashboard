@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PERE Predictive Analytics Blueprint ($150B AUM)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --foreground: #f3f4f6;
+      --muted-foreground: #9ca3af;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #1e293b;
+      --secondary-foreground: #e5e7eb;
+      --code-foreground: #93c5fd;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #3b82f6;
+      --chart-2: #f59e0b;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --background: #f8fafc;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --foreground: #0f172a;
+        --muted-foreground: #475569;
+        --primary: #1d4ed8;
+        --primary-foreground: #ffffff;
+        --secondary: #f1f5f9;
+        --secondary-foreground: #0f172a;
+        --code-foreground: #1e40af;
+        --success: #15803d;
+        --warning: #b45309;
+        --error: #b91c1c;
+        --chart-1: #1d4ed8;
+        --chart-2: #d97706;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- Executive Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wider">
+            <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">$150B AUM Platform</span>
+            <span>Diversified CRE · Self-Storage · Healthcare / Senior Living</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+            Institutional PERE Predictive Analytics &amp; Decision Intelligence Blueprint
+          </h1>
+          <p class="text-sm text-[var(--muted-foreground)] max-w-3xl">
+            A decision-first predictive architecture designed to avoid asymmetric land mines, surface alpha 2–4 quarters ahead of lagged appraisals, and compound proprietary underwriting memory.
+          </p>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5 shrink-0">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-center">
+            <div class="text-xs text-[var(--muted-foreground)]">10 bps Edge</div>
+            <div class="text-base font-semibold font-mono tabular-nums text-[var(--primary)]">$150M</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-center">
+            <div class="text-xs text-[var(--muted-foreground)]">Flagship Models</div>
+            <div class="text-base font-semibold font-mono tabular-nums text-[var(--foreground)]">12</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-center">
+            <div class="text-xs text-[var(--muted-foreground)]">Ready Today</div>
+            <div class="text-base font-semibold font-mono tabular-nums text-[var(--success)]">4 Phase 1</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Navigation Tabs -->
+      <nav class="flex gap-2 overflow-x-auto whitespace-nowrap pt-2 border-t border-[var(--border)]" role="tablist">
+        <button data-tab="catalog" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-medium transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]">
+          1. 12-Model Decision Catalog
+        </button>
+        <button data-tab="framing" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-medium transition-colors bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90">
+          2. Classic ML → PERE Reframing
+        </button>
+        <button data-tab="simulators" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-medium transition-colors bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90">
+          3. Live Quant Simulators (Refi Cliff &amp; Desmoothing)
+        </button>
+        <button data-tab="architecture" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-medium transition-colors bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90">
+          4. Data Blending &amp; BI vs. Web Apps
+        </button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: MODEL CATALOG -->
+    <section id="tab-catalog" class="tab-panel space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between">
+        <div class="flex flex-wrap gap-2 items-center">
+          <span class="text-xs font-medium text-[var(--muted-foreground)] mr-1">Fund Vertical:</span>
+          <button data-filter-fund="all" class="fund-pill px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">All Funds</button>
+          <button data-filter-fund="diversified" class="fund-pill px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">Diversified CRE</button>
+          <button data-filter-fund="storage" class="fund-pill px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">Self-Storage</button>
+          <button data-filter-fund="healthcare" class="fund-pill px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">Healthcare / Senior Living</button>
+        </div>
+        <div class="flex flex-wrap gap-2 items-center">
+          <span class="text-xs font-medium text-[var(--muted-foreground)] mr-1">Data Readiness:</span>
+          <select id="phaseFilter" class="bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)]">
+            <option value="all">All Phases (Public -> Internal)</option>
+            <option value="1">Phase 1: Free Public Data Today</option>
+            <option value="2">Phase 2: + Vendor (NCREIF/CoStar/CompStak)</option>
+            <option value="3">Phase 3: + Internal Moat (Yardi/ARGUS)</option>
+          </select>
+          <select id="pillarFilter" class="bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)]">
+            <option value="all">All 4 Pillars</option>
+            <option value="landmine">1. Landmine Radar</option>
+            <option value="alpha">2. Alpha Discovery</option>
+            <option value="ops">3. Operational Levers</option>
+            <option value="uw">4. Underwriting Calibration</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div id="modelGrid" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <aside id="modelDetail" class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4 lg:sticky lg:top-4"></aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: CLASSIC ML -> PERE REFRAMING -->
+    <section id="tab-framing" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-2">
+        <h2 class="text-base font-semibold">Bridging Classical ML Training to High-Value Institutional PERE</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          Click any classical regression/classification instinct below to see why it underdelivers at a $150B real estate private equity firm—and the exact modeling paradigm that unlocks actionable decisions.
+        </p>
+      </div>
+      <div id="framingGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 3: LIVE QUANT SIMULATORS -->
+    <section id="tab-simulators" class="tab-panel hidden space-y-5">
+      <!-- Simulator A: Debt Refi Cliff -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <div>
+            <span class="text-xs font-medium uppercase tracking-wider text-[var(--error)]">Pillar 1 Live Demo · Interactive HTML Simulator</span>
+            <h2 class="text-base font-semibold">Debt Maturity Wall &amp; Refinancing Cliff Stress Tester</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Mirrors <code class="text-[var(--code-foreground)]">pere_analytics.quant.debt_stress</code> — simultaneous rate, NOI, and cap-rate shocks across lender DSCR, Debt Yield, and LTV constraints.
+            </p>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-xs text-[var(--muted-foreground)]">Sample 4-Loan Exposure ($325M Debt)</div>
+            <div id="totalCureReadout" class="text-lg font-semibold font-mono tabular-nums text-[var(--error)]">$0.0M Equity Cure</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-[var(--background)] border border-[var(--border)] rounded-lg p-4">
+          <label class="space-y-1.5 text-xs">
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Refi All-In Rate</span><span id="lblRate" class="font-mono font-semibold">6.25%</span></div>
+            <input id="inRate" type="range" min="4.50" max="8.50" step="0.25" value="6.25" class="w-full accent-[var(--primary)]" />
+          </label>
+          <label class="space-y-1.5 text-xs">
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">NOI Shock</span><span id="lblNoi" class="font-mono font-semibold">-5%</span></div>
+            <input id="inNoi" type="range" min="-25" max="15" step="1" value="-5" class="w-full accent-[var(--primary)]" />
+          </label>
+          <label class="space-y-1.5 text-xs">
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Cap Rate Expansion</span><span id="lblCap" class="font-mono font-semibold">+75 bps</span></div>
+            <input id="inCap" type="range" min="-50" max="250" step="25" value="75" class="w-full accent-[var(--primary)]" />
+          </label>
+          <label class="space-y-1.5 text-xs">
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Min Lender Debt Yield</span><span id="lblDy" class="font-mono font-semibold">8.5%</span></div>
+            <input id="inDy" type="range" min="7.0" max="11.0" step="0.25" value="8.5" class="w-full accent-[var(--primary)]" />
+          </label>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-medium">Asset / Fund Vertical</th>
+                <th class="py-2 px-2 font-medium text-right">Loan ($M)</th>
+                <th class="py-2 px-2 font-medium text-right">Stressed NOI</th>
+                <th class="py-2 px-2 font-medium text-right">Stressed DSCR</th>
+                <th class="py-2 px-2 font-medium text-right">Stressed DY</th>
+                <th class="py-2 px-2 font-medium">Binding Constraint</th>
+                <th class="py-2 px-2 font-medium text-right">Equity Cure</th>
+                <th class="py-2 pl-2 font-medium text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody id="refiTableBody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Simulator B: Geltner Appraisal Desmoothing -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[var(--border)] pb-3">
+          <div>
+            <span class="text-xs font-medium uppercase tracking-wider text-[var(--primary)]">Pillar 1 &amp; 2 Live Demo · NCREIF Appraisal Lag</span>
+            <h2 class="text-base font-semibold">Geltner Appraisal Desmoothing &amp; Shadow-NAV Visualizer</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Appraisal indices anchor on prior quarters (typical NCREIF &alpha; &approx; 0.60–0.75), masking true drawdown depth and timing inflections by 2–4 quarters.
+            </p>
+          </div>
+          <label class="flex items-center gap-3 text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 shrink-0">
+            <span class="text-[var(--muted-foreground)]">Smoothing &alpha;:</span>
+            <input id="inAlpha" type="range" min="0.00" max="0.80" step="0.05" value="0.65" class="w-28 accent-[var(--primary)]" />
+            <span id="lblAlpha" class="font-mono font-semibold w-10 text-right">0.65</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3">
+            <div class="text-[var(--muted-foreground)]">Reported Appraisal Volatility</div>
+            <div id="volReported" class="text-base font-semibold font-mono tabular-nums mt-0.5">—</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3">
+            <div class="text-[var(--muted-foreground)]">True Desmoothed Volatility</div>
+            <div id="volTrue" class="text-base font-semibold font-mono tabular-nums text-[var(--warning)] mt-0.5">—</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3">
+            <div class="text-[var(--muted-foreground)]">Hidden Risk Multiplier</div>
+            <div id="volMult" class="text-base font-semibold font-mono tabular-nums text-[var(--error)] mt-0.5">—</div>
+          </div>
+        </div>
+
+        <div id="desmoothChart" class="w-full overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DATA BLENDING & BI VS WEB APPS -->
+    <section id="tab-architecture" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded text-xs font-medium bg-[var(--secondary)] text-[var(--success)]">Phase 1 · Live Today</span>
+            <span class="text-xs text-[var(--muted-foreground)]">Weeks 1–6</span>
+          </div>
+          <h3 class="text-sm font-semibold">Free Public Signal Foundation</h3>
+          <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4">
+            <li><strong class="text-[var(--foreground)]">FRED:</strong> SOFR, 2Y/10Y, HY OAS, SLOOS CRE Lending Standards, Construction PPI</li>
+            <li><strong class="text-[var(--foreground)]">BLS QCEW/CES:</strong> County sector jobs &amp; RN/healthcare wage inflation</li>
+            <li><strong class="text-[var(--foreground)]">Census ACS/BPS:</strong> 75+/85+ senior cohorts, migration, multifamily permits</li>
+            <li><strong class="text-[var(--foreground)]">CMS PBJ / Care Compare:</strong> Free daily nurse/agency hours &amp; facility deficiencies (Senior Living goldmine)</li>
+            <li><strong class="text-[var(--foreground)]">Public REITs (EDGAR) + Zillow:</strong> 2–4Q leading cap rate, SSNOI &amp; housing mobility signals</li>
+          </ul>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded text-xs font-medium bg-[var(--secondary)] text-[var(--warning)]">Phase 2 · Vendor Layer</span>
+            <span class="text-xs text-[var(--muted-foreground)]">Months 2–4</span>
+          </div>
+          <h3 class="text-sm font-semibold">Institutional Market Benchmarks</h3>
+          <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4">
+            <li><strong class="text-[var(--foreground)]">NCREIF (NPI / ODCE):</strong> Institutional benchmark returns &amp; appraisal desmoothing</li>
+            <li><strong class="text-[var(--foreground)]">CoStar:</strong> Submarket inventory, under-construction pipeline, asking rents, sales comps</li>
+            <li><strong class="text-[var(--foreground)]">CompStak:</strong> Actual executed rents, concessions &amp; TI/LC (2–3Q sharper than asking!)</li>
+            <li><strong class="text-[var(--foreground)]">Moody's CRE / Trepp:</strong> External CMBS maturity walls, special servicing, tenant EDF</li>
+            <li><strong class="text-[var(--foreground)]">Alt Specialists:</strong> NIC MAP (Senior Living) &amp; Radius+/TractIQ (3-mi Self-Storage)</li>
+          </ul>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded text-xs font-medium bg-[var(--secondary)] text-[var(--primary)]">Phase 3 · Proprietary Moat</span>
+            <span class="text-xs text-[var(--muted-foreground)]">Months 4–9+</span>
+          </div>
+          <h3 class="text-sm font-semibold">Internal $150B Firm Intelligence</h3>
+          <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4">
+            <li><strong class="text-[var(--foreground)]">Yardi / MRI Financials:</strong> Property P&amp;L, line-item OpEx (insurance, tax, agency labor)</li>
+            <li><strong class="text-[var(--foreground)]">Rent Rolls &amp; Alt PMS/EHR:</strong> Lease rollover, Self-Storage ECRI history, Senior Living acuity/LOS</li>
+            <li><strong class="text-[var(--foreground)]">ARGUS Enterprise &amp; Appraisals:</strong> DCF assumptions, exit caps, stale mark detection</li>
+            <li><strong class="text-[var(--foreground)]">IC Underwriting &amp; Budgets:</strong> Decade of Underwritten vs. Actuals bias calibration</li>
+            <li><strong class="text-[var(--foreground)]">Debt Schedules:</strong> Floating caps, maturities, DSCR/DY/LTV covenants</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+        <h3 class="text-sm font-semibold">Visual Delivery Division of Labor (All Reading From One Gold Layer)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-4 space-y-2">
+            <div class="font-semibold text-[var(--primary)]">Power BI / Tableau</div>
+            <p class="text-[var(--muted-foreground)]">Recurring operational scorecards over Snowflake <code class="text-[var(--code-foreground)]">GOLD_*</code> views with Fund/Region Row-Level Security.</p>
+            <div class="pt-1 text-[var(--foreground)] font-medium">Use For:</div>
+            <ul class="text-[var(--muted-foreground)] space-y-1 list-disc pl-4">
+              <li>Quarterly Loan &amp; Covenant Watchlist</li>
+              <li>Senior Living Operator Red/Amber/Green</li>
+              <li>Budget vs. Actual &amp; OpEx Outliers</li>
+              <li>Fund &amp; Operator Alpha Attribution</li>
+            </ul>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-4 space-y-2">
+            <div class="font-semibold text-[var(--success)]">Interactive HTML Web Apps</div>
+            <p class="text-[var(--muted-foreground)]">High-conviction what-if simulators, geospatial maps &amp; executive decision tools where BI tools feel rigid.</p>
+            <div class="pt-1 text-[var(--foreground)] font-medium">Use For:</div>
+            <ul class="text-[var(--muted-foreground)] space-y-1 list-disc pl-4">
+              <li>Debt Rate × NOI × Cap-Rate Stress Simulator</li>
+              <li>Submarket Supply-Wave &amp; Rent Inflection Map</li>
+              <li>Self-Storage ECRI Elasticity Sandbox</li>
+              <li>Pre-IC ARGUS Reality-Check Card</li>
+            </ul>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-4 space-y-2">
+            <div class="font-semibold text-[var(--warning)]">Anti-Clutter Governance Rules</div>
+            <p class="text-[var(--muted-foreground)]">Strict engineering discipline keeps the platform sharp as it scales across teams and funds.</p>
+            <ul class="text-[var(--muted-foreground)] space-y-1 list-disc pl-4 pt-1">
+              <li>Zero model math duplicated in DAX/Tableau</li>
+              <li>Exception-first: surface top 10% Red &amp; Alpha</li>
+              <li>Always show P10/P90 intervals &amp; benchmarks</li>
+              <li>Every alert carries a concrete next action</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const MODELS = [
+      {
+        id: "1.1",
+        name: "Debt Maturity Wall & Refinancing Cliff Radar",
+        pillar: "landmine",
+        pillarLabel: "1. Landmine Radar",
+        funds: ["diversified", "storage", "healthcare"],
+        phase: 1,
+        phaseText: "Phase 1 (Macro) -> Phase 3 (Internal Debt)",
+        paradigm: "Monte Carlo CFaR + Discrete-Time Refi Hazard",
+        trap: "Static spreadsheet DSCR ignores expiring SOFR caps, concurrent cap-rate expansion, and lender debt-yield hurdles.",
+        reframe: "Simulates joint forward paths of SOFR, spreads, NOI, and exit caps to predict P(Cash-In Refi) and P50/P90 Equity Cure 12-24M ahead.",
+        inputs: "FRED SOFR/SLOOS, Moody's/Trepp CMBS, Internal Debt Schedule + NOI forecasts",
+        decision: "Lock rate caps early, trigger proactive lender workouts 18M out, or target distressed external CMBS sellers.",
+        visual: "Power BI Watchlist + Interactive HTML Stress Simulator"
+      },
+      {
+        id: "1.2",
+        name: "Senior Living Operator & Staffing Distress Warning",
+        pillar: "landmine",
+        pillarLabel: "1. Landmine Radar",
+        funds: ["healthcare"],
+        phase: 1,
+        phaseText: "Phase 1 READY TODAY (Free CMS + BLS)",
+        paradigm: "Leading-Indicator Panel Anomaly + Distress Hazard",
+        trap: "Waiting for quarterly operator financials showing EBITDAR coverage < 1.10x (by then occupancy has spiraled).",
+        reframe: "Tracks free CMS PBJ agency nurse spikes, deficiency citations, and local BLS RN wage inflation to flag operator stress 2-3Q early.",
+        inputs: "CMS PBJ & Care Compare (free), BLS QCEW nursing wages, Internal EHR census & EBITDAR",
+        decision: "Deploy turnaround intervention, renegotiate JV fees, or replace failing operators before occupancy death spirals.",
+        visual: "Power BI Operator RAG Scorecard + HTML Geo Risk Atlas"
+      },
+      {
+        id: "1.3",
+        name: "Tenant Rollover, Credit & Concession Shock Model",
+        pillar: "landmine",
+        pillarLabel: "1. Landmine Radar",
+        funds: ["diversified", "healthcare"],
+        phase: 2,
+        phaseText: "Phase 2 (CompStak/Moody's) -> Phase 3 (Rent Roll)",
+        paradigm: "Competing-Risks Survival (Renew / Downsize / Vacate)",
+        trap: "Flat ARGUS assumptions (e.g. 65% renewal & 6M downtime) regardless of tenant credit or mark-to-market gap.",
+        reframe: "Models competing renewal vs. downsize vs. vacate hazard conditioned on CompStak net-effective gap, Moody's EDF, and WALT stacking.",
+        inputs: "CompStak executed concessions/TI, Moody's EDF, Internal Rent Roll & Lease Stack",
+        decision: "Prioritize blend-and-extend 18-24M early, size realistic TI/LC reserves, and catch silent dark space.",
+        visual: "Power BI Rollover Stack + HTML Lease Cash-Flow Simulator"
+      },
+      {
+        id: "1.4",
+        name: "OpEx Blowout & Insurance / Tax Drift Detector",
+        pillar: "landmine",
+        pillarLabel: "1. Landmine Radar",
+        funds: ["diversified", "storage", "healthcare"],
+        phase: 1,
+        phaseText: "Phase 1 (FEMA/CPI) -> Phase 3 (Internal GL)",
+        paradigm: "Quantile Regression & Conformal Prediction Intervals",
+        trap: "Assuming flat 3% OpEx growth while coastal/Sunbelt insurance jumps 25%+ and tax reassessments lag sales.",
+        reframe: "Predicts expected peer-cohort expense path by line item and flags assets drifting above 85th/90th percentile.",
+        inputs: "FEMA climate risk, CPI/PPI, Internal Yardi line-item OpEx & tax bills",
+        decision: "Target high-ROI property tax appeals, pool captive insurance renewals, and reprice acquisitions.",
+        visual: "Power BI / Tableau Line-Item Variance Watchlist"
+      },
+      {
+        id: "1.5",
+        name: "Appraisal Lag & Stale Valuation ('Shadow NAV')",
+        pillar: "landmine",
+        pillarLabel: "1. Landmine Radar",
+        funds: ["diversified", "storage", "healthcare"],
+        phase: 1,
+        phaseText: "Phase 1 READY TODAY (REITs + FRED) -> Phase 2 (NCREIF)",
+        paradigm: "Geltner Desmoothing + State-Space Kalman Nowcast",
+        trap: "Treating backward-looking quarterly appraisals as real-time clearing values (lags true market by 2-4Q).",
+        reframe: "Fuses public REIT implied cap rates, CompStak spreads, and transaction volume to estimate true unsmoothed Shadow NAV.",
+        inputs: "SEC EDGAR Public REITs, FRED spreads, NCREIF NPI/ODCE, CoStar sales, ARGUS marks",
+        decision: "Spot stale appraisal outliers before dispositions and manage open-end fund redemption/contribution fairness.",
+        visual: "HTML Public-to-Private Regime Explorer + BI Summary"
+      },
+      {
+        id: "2.1",
+        name: "Submarket Supply-Wave & Rent Inflection Nowcaster",
+        pillar: "alpha",
+        pillarLabel: "2. Alpha Discovery",
+        funds: ["diversified", "storage", "healthcare"],
+        phase: 1,
+        phaseText: "Phase 1 READY TODAY (Permits/QCEW) -> Phase 2 (CoStar)",
+        paradigm: "Distributed-Lag Panel Forecasting Model",
+        trap: "Buying markets with high trailing rent growth right as peak deliveries hit; avoiding trough markets right as permits collapse.",
+        reframe: "Predicts forward 4-12Q net effective rent inflection from construction overhang, permit collapse, and QCEW job velocity.",
+        inputs: "Census Permits, BLS QCEW, Zillow, CoStar pipeline, CompStak concessions, NIC MAP / Radius+",
+        decision: "Enter supply-starved submarkets 2-4 quarters ahead of NCREIF consensus; exit before supply waves crest.",
+        visual: "Interactive HTML Geospatial Supply-Clock Map"
+      },
+      {
+        id: "2.2",
+        name: "Hierarchical Market-Beta vs. Asset/Operator Alpha",
+        pillar: "alpha",
+        pillarLabel: "2. Alpha Discovery",
+        funds: ["diversified", "storage", "healthcare"],
+        phase: 2,
+        phaseText: "Phase 2 (Benchmarks) -> Phase 3 (Internal Panel)",
+        paradigm: "Hierarchical Bayesian / Mixed-Effects Panel",
+        trap: "Ranking assets or operators on raw NOI growth—confusing a hot MSA tide with true management skill.",
+        reframe: "Decomposes return into Macro + Sector + Submarket Beta + Vintage + True Credible Operator/Asset Alpha via partial pooling.",
+        inputs: "NCREIF/CoStar submarket peers + Internal property NOI, occupancy, and Operator IDs",
+        decision: "Scale capital with proven high-alpha JV partners and replace structurally lagging managers quickly.",
+        visual: "Power BI Attribution Scorecard + HTML Operator Quadrant"
+      },
+      {
+        id: "2.3",
+        name: "Cross-Sector Rotation & Capital Allocation Engine",
+        pillar: "alpha",
+        pillarLabel: "2. Alpha Discovery",
+        funds: ["diversified", "storage", "healthcare"],
+        phase: 1,
+        phaseText: "Phase 1 READY TODAY (Macro/Demos/REITs) -> Phase 2",
+        paradigm: "Desmoothed Risk-Adjusted Excess Return & Regime Model",
+        trap: "Allocating off raw historical NCREIF Sharpe ratios that vastly understate volatility due to smoothing.",
+        reframe: "Uses desmoothed risk, cap-to-Treasury spreads, replacement cost discounts, and 80+ demographic waves to tilt sector weights.",
+        inputs: "FRED, Census demographics, Public REITs, NCREIF NPI/ODCE, CoStar replacement cost",
+        decision: "Guide CIO semi-annual capital pacing across Core CRE, Self-Storage, and Healthcare/Senior Living.",
+        visual: "HTML Interactive CIO Capital Allocation Brief"
+      },
+      {
+        id: "3.1",
+        name: "Self-Storage ECRI & Street-Rate Elasticity Engine",
+        pillar: "ops",
+        pillarLabel: "3. Operational Levers",
+        funds: ["storage"],
+        phase: 3,
+        phaseText: "Phase 1 (Mobility) -> Phase 3 (Storage PMS Unit Data)",
+        paradigm: "Causal Uplift + Move-Out Hazard Price Elasticity",
+        trap: "Blanket 8-10% annual ECRIs cause avoidable churn among elastic tenants while underpricing inelastic long-tenure tenants.",
+        reframe: "Estimates unit-level incremental move-out hazard per +100 bps ECRI to maximize 12M Expected Net Revenue (validated via A/B holdouts).",
+        inputs: "Zillow/Redfin mobility, Radius+/TractIQ 3-mi SF/capita & street rates, Internal PMS rent roll",
+        decision: "Automated weekly ECRI & street-rate optimization—hard measurable P&L NOI lift inside 90 days.",
+        visual: "HTML Revenue Elasticity Sandbox + BI A/B Lift Tracker"
+      },
+      {
+        id: "3.2",
+        name: "Senior Living Acuity, Care-Fee & Labor Optimizer",
+        pillar: "ops",
+        pillarLabel: "3. Operational Levers",
+        funds: ["healthcare"],
+        phase: 3,
+        phaseText: "Phase 1 (CMS/BLS Norms) -> Phase 3 (Operator EHR)",
+        paradigm: "Resident LOS Survival + EBITDAR-per-Unit Margin Model",
+        trap: "Chasing headline physical occupancy while missing unbilled care-level creep and agency overtime step-cliffs.",
+        reframe: "Models acuity progression, billing capture vs. peer norms, and non-linear staffing thresholds to maximize EBITDAR per unit.",
+        inputs: "CMS PBJ norms, BLS RN wages, Operator EHR acuity assessments, move-ins, payroll",
+        decision: "Capture unbilled care revenue and smooth agency-labor transitions ahead of census step-changes.",
+        visual: "Power BI Monthly Facility Margin Scorecard"
+      },
+      {
+        id: "3.3",
+        name: "Value-Add CapEx & Renovation ROI Uplift Model",
+        pillar: "ops",
+        pillarLabel: "3. Operational Levers",
+        funds: ["diversified", "storage", "healthcare"],
+        phase: 3,
+        phaseText: "Phase 2 (Peers) -> Phase 3 (Unit CapEx & Rents)",
+        paradigm: "Causal Difference-in-Differences / Synthetic Control",
+        trap: "Crediting a $18k renovation for a +$250 rent hike when unrenovated peers rose +$170 from market beta alone.",
+        reframe: "Matches renovated units/assets against unrenovated controls in the same building/submarket to isolate true causal Yield-on-Cost.",
+        inputs: "CoStar/CompStak comps, Internal CapEx project ledger & pre/post unit achieved rents",
+        decision: "Kill negative-NPV renovation scopes mid-flight and concentrate capital where causal YoC > 15%.",
+        visual: "Power BI CapEx Post-Mortem + IC Approval Card"
+      },
+      {
+        id: "4.1",
+        name: "IC Underwriting Bias Audit & ARGUS Reality Check",
+        pillar: "uw",
+        pillarLabel: "4. Underwriting Calibration",
+        funds: ["diversified", "storage", "healthcare"],
+        phase: 3,
+        phaseText: "Phase 2 (Market Actuals) -> Phase 3 (IC + ARGUS Archive)",
+        paradigm: "Residual Bias Decomposition + Probabilistic CFaR",
+        trap: "Relying on point-estimate 10-year ARGUS DCFs without ever auditing chronic firm optimism on exit caps or Year 2-3 rent growth.",
+        reframe: "Separates macro surprise from internal deal-team bias, flags outlier ARGUS inputs vs. history, and outputs calibrated P10/P50/P90 IRR.",
+        inputs: "Historical IC models, ARGUS Enterprise exports, Annual budgets, Yardi actuals, NCREIF/CoStar",
+        decision: "Instant Pre-IC 'BS Detector' on every new deal and portfolio-wide annual budget calibration.",
+        visual: "Interactive HTML Pre-IC Reality Check Card + BI Scorecard"
+      }
+    ];
+
+    const FRAMINGS = [
+      {
+        classic: "XGBoost Regression: 'Predict property market value ($)'",
+        whyFails: "IC will never buy/sell a $200M asset off a black-box AVM point guess; cross-sectional price models miss regime turns and appraisal lag.",
+        pere: "Geltner Desmoothing + State-Space Shadow-NAV Nowcaster",
+        example: "Measure divergence between lagged quarterly ARGUS/NCREIF marks and real-time REIT/CompStak implied cap rates 2-4Q before write-downs."
+      },
+      {
+        classic: "Binary Logistic Regression: 'Classify distressed asset (0/1)'",
+        whyFails: "Static 0/1 labels ignore time-to-event and right-censoring—an asset healthy today may hit a fatal SOFR cap expiration cliff in 9 months.",
+        pere: "Survival / Discrete-Time Hazard & Competing-Risks Models",
+        example: "Predict quarter-by-quarter hazard of cash-in refinancing, senior living EBITDAR breach, or tenant non-renewal vs. downsizing."
+      },
+      {
+        classic: "Single Pooled OLS / Tree across all properties",
+        whyFails: "Conflates market beta with operator/asset alpha—rewarding weak managers in booming metros and blaming strong managers in tough cycles.",
+        pere: "Hierarchical Bayesian / Mixed-Effects Panel Decomposition",
+        example: "Shrink noisy single-property variance across Sector -> MSA -> Submarket -> Operator to isolate statistically credible JV operator alpha."
+      },
+      {
+        classic: "Churn Classifier: 'Will this self-storage tenant move out?'",
+        whyFails: "High churn probability doesn't tell you the revenue-optimal rate increase—you need causal price sensitivity, not raw churn prediction.",
+        pere: "Causal Uplift & Price-Elasticity Net Revenue Optimization",
+        example: "Optimize ECRI % by unit tenure, climate type, and 3-mile competitor street rate; prove hard P&L lift via facility holdout tests."
+      },
+      {
+        classic: "Deterministic DCF Sensitivity Table in Excel/ARGUS",
+        whyFails: "Shifting one variable at a time hides correlated tail events (high rates + cap rate expansion + NOI dip happening together).",
+        pere: "Joint-Path Monte Carlo Cash-Flow-at-Risk (CFaR)",
+        example: "Simulate correlated macro/NOI/cap-rate paths to compute P90 Equity Cure on maturing debt and P10/P50/P90 deal IRR."
+      },
+      {
+        classic: "Random 5-Fold Cross-Validation & R² Reporting",
+        whyFails: "Massive temporal and spatial data leakage! Future macro shocks bleed into training folds, making useless models look 95% accurate.",
+        pere: "Expanding-Window Walk-Forward CV with Embargo Gaps",
+        example: "Enforce strict point-in-time joins (available_date <= origin), 3-4Q embargo gaps, and evaluate on real economic bps saved/earned."
+      }
+    ];
+
+    const SAMPLE_LOANS = [
+      { name: "Midwest Core+ Office Tower", fund: "Diversified Core+", balance: 110, noi: 9.1, baseCap: 6.75, amort: 30 },
+      { name: "Sunbelt Logistics Park", fund: "Diversified Value-Add", balance: 85, noi: 7.8, baseCap: 5.25, amort: null },
+      { name: "Texas Self-Storage Portfolio (14 Sites)", fund: "Alt: Self-Storage", balance: 60, noi: 6.4, baseCap: 5.50, amort: null },
+      { name: "Northeast AL / Memory Care JV (6 Fac.)", fund: "Alt: Healthcare/Senior", balance: 70, noi: 6.2, baseCap: 6.50, amort: 30 }
+    ];
+
+    // Tab switching
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => {
+          const active = b.dataset.tab === target;
+          b.className = active
+            ? "tab-btn px-3.5 py-2 rounded-lg text-xs font-medium transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]"
+            : "tab-btn px-3.5 py-2 rounded-lg text-xs font-medium transition-colors bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90";
+        });
+        tabPanels.forEach(p => p.classList.toggle("hidden", p.id !== "tab-" + target));
+        if (target === "simulators") {
+          renderRefiSim();
+          renderDesmooth();
+        }
+      });
+    });
+
+    // Tab 1: Filterable Catalog
+    let selectedFund = "all";
+    let selectedModelId = "1.1";
+    const phaseFilter = document.getElementById("phaseFilter");
+    const pillarFilter = document.getElementById("pillarFilter");
+    const fundPills = document.querySelectorAll(".fund-pill");
+
+    fundPills.forEach(pill => {
+      pill.addEventListener("click", () => {
+        selectedFund = pill.dataset.filterFund;
+        fundPills.forEach(p => {
+          const active = p.dataset.filterFund === selectedFund;
+          p.className = active
+            ? "fund-pill px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]"
+            : "fund-pill px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]";
+        });
+        renderCatalog();
+      });
+    });
+    phaseFilter.addEventListener("change", renderCatalog);
+    pillarFilter.addEventListener("change", renderCatalog);
+
+    function pillarBadgeColor(pillar) {
+      if (pillar === "landmine") return "text-[var(--error)]";
+      if (pillar === "alpha") return "text-[var(--success)]";
+      if (pillar === "ops") return "text-[var(--primary)]";
+      return "text-[var(--warning)]";
+    }
+
+    function renderCatalog() {
+      const pf = phaseFilter.value;
+      const pil = pillarFilter.value;
+      const filtered = MODELS.filter(m => {
+        const matchFund = selectedFund === "all" || m.funds.includes(selectedFund);
+        const matchPhase = pf === "all" || String(m.phase) === pf;
+        const matchPillar = pil === "all" || m.pillar === pil;
+        return matchFund && matchPhase && matchPillar;
+      });
+
+      if (filtered.length && !filtered.some(m => m.id === selectedModelId)) {
+        selectedModelId = filtered[0].id;
+      }
+
+      const grid = document.getElementById("modelGrid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="sm:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-xs text-[var(--muted-foreground)]">No models match this exact filter combination. Try widening Data Readiness or Fund Vertical.</div>`;
+        document.getElementById("modelDetail").innerHTML = "";
+        return;
+      }
+
+      grid.innerHTML = filtered.map(m => {
+        const active = m.id === selectedModelId;
+        const ring = active ? "border-[var(--primary)] ring-1 ring-[var(--primary)]" : "border-[var(--border)] hover:border-[var(--primary)]";
+        return `
+          <button data-model-id="${m.id}" class="model-card text-left bg-[var(--card)] border ${ring} rounded-xl p-4 space-y-2 transition-colors">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold ${pillarBadgeColor(m.pillar)}">${m.pillarLabel}</span>
+              <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-mono">P${m.phase}</span>
+            </div>
+            <div class="text-sm font-semibold text-[var(--foreground)] leading-snug">${m.id} ${m.name}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${m.paradigm}</div>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".model-card").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedModelId = btn.dataset.modelId;
+          renderCatalog();
+        });
+      });
+
+      const current = filtered.find(m => m.id === selectedModelId) || filtered[0];
+      document.getElementById("modelDetail").innerHTML = `
+        <div class="space-y-1 border-b border-[var(--border)] pb-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold ${pillarBadgeColor(current.pillar)}">${current.pillarLabel}</span>
+            <span class="text-[var(--muted-foreground)]">${current.phaseText}</span>
+          </div>
+          <h3 class="text-base font-semibold text-[var(--foreground)]">${current.id} — ${current.name}</h3>
+          <div class="text-xs font-medium text-[var(--primary)]">Paradigm: ${current.paradigm}</div>
+        </div>
+        <div class="space-y-3 text-xs">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1">
+            <div class="font-semibold text-[var(--error)]">Why Classic ML Fails Here</div>
+            <p class="text-[var(--muted-foreground)]">${current.trap}</p>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1">
+            <div class="font-semibold text-[var(--success)]">Institutional PERE Reframing</div>
+            <p class="text-[var(--foreground)]">${current.reframe}</p>
+          </div>
+          <div class="space-y-1">
+            <div class="font-semibold text-[var(--foreground)]">Layered Data Inputs</div>
+            <p class="text-[var(--muted-foreground)]">${current.inputs}</p>
+          </div>
+          <div class="space-y-1">
+            <div class="font-semibold text-[var(--foreground)]">Decision &amp; Dollar Lever</div>
+            <p class="text-[var(--muted-foreground)]">${current.decision}</p>
+          </div>
+          <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2">
+            <span class="text-[var(--muted-foreground)]">Delivery Channel</span>
+            <span class="font-medium text-[var(--foreground)] text-right">${current.visual}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // Tab 2: Classic ML -> PERE Framing
+    function renderFramings() {
+      document.getElementById("framingGrid").innerHTML = FRAMINGS.map((f, idx) => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <div class="text-xs font-medium text-[var(--muted-foreground)]">Shift #${idx + 1}</div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1">
+            <div class="text-xs font-semibold text-[var(--error)]">Classic Instinct: ${f.classic}</div>
+            <p class="text-xs text-[var(--muted-foreground)]">${f.whyFails}</p>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1">
+            <div class="text-xs font-semibold text-[var(--success)]">PERE Paradigm: ${f.pere}</div>
+            <p class="text-xs text-[var(--foreground)]">${f.example}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Tab 3A: Refi Cliff Simulator (mirrors src/pere_analytics/quant/debt_stress.py)
+    function debtConstant(rate, amortYrs) {
+      if (!amortYrs) return rate;
+      const r = rate / 12;
+      const n = amortYrs * 12;
+      return ((r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1)) * 12;
+    }
+
+    function renderRefiSim() {
+      const rate = parseFloat(document.getElementById("inRate").value) / 100;
+      const noiShock = parseFloat(document.getElementById("inNoi").value) / 100;
+      const capBps = parseFloat(document.getElementById("inCap").value);
+      const minDy = parseFloat(document.getElementById("inDy").value) / 100;
+      const minDscr = 1.25;
+      const maxLtv = 0.65;
+
+      document.getElementById("lblRate").textContent = (rate * 100).toFixed(2) + "%";
+      document.getElementById("lblNoi").textContent = (noiShock >= 0 ? "+" : "") + Math.round(noiShock * 100) + "%";
+      document.getElementById("lblCap").textContent = (capBps >= 0 ? "+" : "") + capBps + " bps";
+      document.getElementById("lblDy").textContent = (minDy * 100).toFixed(2) + "%";
+
+      let totalCure = 0;
+      const rows = SAMPLE_LOANS.map(l => {
+        const sNoi = Math.max(0.1, l.noi * (1 + noiShock));
+        const exitCap = Math.max(0.035, (l.baseCap + capBps / 100) / 100);
+        const sVal = sNoi / exitCap;
+        const dc = debtConstant(rate, l.amort);
+        const maxDscr = sNoi / (minDscr * dc);
+        const maxDy = sNoi / minDy;
+        const maxLtvP = sVal * maxLtv;
+        const pairs = [["DSCR", maxDscr], ["Debt Yield", maxDy], ["LTV", maxLtvP]];
+        pairs.sort((a, b) => a[1] - b[1]);
+        const binding = pairs[0][0];
+        const supportable = pairs[0][1];
+        const cure = Math.max(0, l.balance - supportable);
+        totalCure += cure;
+
+        const dscr = sNoi / (l.balance * dc);
+        const dy = sNoi / l.balance;
+        const cureRatio = cure / l.balance;
+        let badge = `<span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--success)] font-medium">GREEN</span>`;
+        if (cureRatio >= 0.10 || dscr < 1.05) {
+          badge = `<span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--error)] font-medium">RED</span>`;
+        } else if (cure > 0 || dscr < minDscr) {
+          badge = `<span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--warning)] font-medium">AMBER</span>`;
+        }
+
+        return `
+          <tr>
+            <td class="py-2.5 pr-3">
+              <div class="font-medium text-[var(--foreground)]">${l.name}</div>
+              <div class="text-[var(--muted-foreground)]">${l.fund}</div>
+            </td>
+            <td class="py-2.5 px-2 text-right font-mono tabular-nums">$${l.balance.toFixed(1)}M</td>
+            <td class="py-2.5 px-2 text-right font-mono tabular-nums">$${sNoi.toFixed(2)}M</td>
+            <td class="py-2.5 px-2 text-right font-mono tabular-nums">${dscr.toFixed(2)}x</td>
+            <td class="py-2.5 px-2 text-right font-mono tabular-nums">${(dy * 100).toFixed(1)}%</td>
+            <td class="py-2.5 px-2 font-medium text-[var(--foreground)]">${binding}</td>
+            <td class="py-2.5 px-2 text-right font-mono tabular-nums ${cure > 0 ? "text-[var(--error)] font-semibold" : "text-[var(--muted-foreground)]"}">$${cure.toFixed(1)}M</td>
+            <td class="py-2.5 pl-2 text-center">${badge}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("refiTableBody").innerHTML = rows;
+      document.getElementById("totalCureReadout").textContent = `$${totalCure.toFixed(1)}M Equity Cure`;
+    }
+
+    ["inRate", "inNoi", "inCap", "inDy"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderRefiSim);
+    });
+
+    // Tab 3B: Geltner Desmoothing SVG Visualizer
+    const QUARTERS = ["21Q1","21Q2","21Q3","21Q4","22Q1","22Q2","22Q3","22Q4","23Q1","23Q2","23Q3","23Q4","24Q1","24Q2","24Q3","24Q4","25Q1","25Q2"];
+    const REPORTED_NPI = [1.7, 3.2, 5.2, 6.1, 5.3, 3.2, 0.6, -3.5, -2.6, -2.0, -1.4, -3.0, -1.0, -0.3, 0.8, 1.2, 1.5, 1.9];
+
+    function stdDev(arr) {
+      const mean = arr.reduce((a, b) => a + b, 0) / arr.length;
+      const v = arr.reduce((s, x) => s + Math.pow(x - mean, 2), 0) / (arr.length - 1);
+      return Math.sqrt(v);
+    }
+
+    function renderDesmooth() {
+      const alpha = parseFloat(document.getElementById("inAlpha").value);
+      document.getElementById("lblAlpha").textContent = alpha.toFixed(2);
+
+      const rep = REPORTED_NPI.slice(1);
+      const qLabels = QUARTERS.slice(1);
+      const trueRet = rep.map((r, i) => (r - alpha * REPORTED_NPI[i]) / (1 - alpha));
+
+      const volR = stdDev(rep);
+      const volT = stdDev(trueRet);
+      document.getElementById("volReported").textContent = volR.toFixed(2) + "% / qtr";
+      document.getElementById("volTrue").textContent = volT.toFixed(2) + "% / qtr";
+      document.getElementById("volMult").textContent = (volT / volR).toFixed(2) + "x true risk";
+
+      const w = 780, h = 230, padL = 44, padR = 20, padT = 20, padB = 34;
+      const allVals = [...rep, ...trueRet, -10, 10];
+      const minV = Math.min(...allVals);
+      const maxV = Math.max(...allVals);
+      const xScale = i => padL + (i / (qLabels.length - 1)) * (w - padL - padR);
+      const yScale = v => padT + ((maxV - v) / (maxV - minV)) * (h - padT - padB);
+
+      const pathRep = rep.map((v, i) => `${i === 0 ? "M" : "L"}${xScale(i).toFixed(1)},${yScale(v).toFixed(1)}`).join(" ");
+      const pathTrue = trueRet.map((v, i) => `${i === 0 ? "M" : "L"}${xScale(i).toFixed(1)},${yScale(v).toFixed(1)}`).join(" ");
+      const zeroY = yScale(0).toFixed(1);
+
+      const xTicks = qLabels.map((q, i) => i % 2 === 0
+        ? `<text x="${xScale(i).toFixed(1)}" y="${h - 10}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${q}</text>`
+        : ""
+      ).join("");
+
+      const yGrid = [-10, -5, 0, 5, 10].filter(v => v >= minV - 1 && v <= maxV + 1).map(v => `
+        <line x1="${padL}" y1="${yScale(v).toFixed(1)}" x2="${w - padR}" y2="${yScale(v).toFixed(1)}" stroke="var(--border)" stroke-dasharray="${v === 0 ? "none" : "3,3"}" stroke-width="${v === 0 ? "1.2" : "0.8"}" />
+        <text x="${padL - 8}" y="${(yScale(v) + 4).toFixed(1)}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${v}%</text>
+      `).join("");
+
+      document.getElementById("desmoothChart").innerHTML = `
+        <div class="flex flex-wrap gap-4 text-xs mb-2">
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-0.5 bg-[var(--chart-1)]"></span>Reported Lagged Appraisal Return (Illustrative NPI Cycle)</span>
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-0.5 bg-[var(--chart-2)]"></span>Geltner Desmoothed Clearing Return (&alpha; = ${alpha.toFixed(2)})</span>
+        </div>
+        <svg viewBox="0 0 ${w} ${h}" class="w-full min-w-[540px] h-auto">
+          ${yGrid}
+          <line x1="${padL}" y1="${zeroY}" x2="${w - padR}" y2="${zeroY}" stroke="var(--muted-foreground)" stroke-width="1" opacity="0.5" />
+          <path d="${pathRep}" fill="none" stroke="var(--chart-1)" stroke-width="2.5" />
+          <path d="${pathTrue}" fill="none" stroke="var(--chart-2)" stroke-width="2.5" stroke-dasharray="6,3" />
+          ${xTicks}
+        </svg>
+      `;
+    }
+
+    document.getElementById("inAlpha").addEventListener("input", renderDesmooth);
+
+    // Initialize views
+    renderCatalog();
+    renderFramings();
+    renderRefiSim();
+    renderDesmooth();
+  </script>
+</body>
+</html>
