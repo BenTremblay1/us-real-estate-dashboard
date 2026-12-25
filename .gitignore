@@ -1,41 +1,46 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
 
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
-
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
+# Secrets & Environment
+.env
+.env.*
+!.env.example
 *.pem
+*.p8
 
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
+# Data Layers (NEVER commit licensed vendor data or internal firm financials!)
+data/01_raw/*
+!data/01_raw/README.md
+data/02_staged/*
+!data/02_staged/README.md
+data/03_features/*
+!data/03_features/README.md
+data/04_gold/*
+!data/04_gold/README.md
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.csv
+*.xlsx
+*.xls
 
-# env files (can opt-in for committing if needed)
-.env*
+# BI Exports & Scratch Outputs
+outputs/bi_exports/*
+!outputs/bi_exports/README.md
+!outputs/bi_exports/powerbi_tableau_setup.sql
+outputs/ic_memos/*
+!outputs/ic_memos/README.md
 
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# Notebooks & OS
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

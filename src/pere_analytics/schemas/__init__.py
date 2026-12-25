@@ -1,0 +1,43 @@
+"""Canonical Pydantic data contracts bridging Public, Vendor, Internal, and Gold layers."""
+
+from .contracts import (
+    ArgusValuationSnapshot,
+    DebtTranche,
+    FinancialPeriod,
+    FundStrategy,
+    GoldPredictionSignal,
+    LeaseRecord,
+    MacroSeriesPoint,
+    ModelBacktestMetric,
+    ModelPillar,
+    PropertyMaster,
+    PropertySector,
+    PublicPrivateBenchmarkPoint,
+    RiskTier,
+    SelfStorageFacilityMetrics,
+    SeniorLivingFacilityMetrics,
+    StorageTenantCohort,
+    UnderwritingArchiveRecord,
+    VendorSubmarketSnapshot,
+)
+
+__all__ = [
+    "ArgusValuationSnapshot",
+    "DebtTranche",
+    "FinancialPeriod",
+    "FundStrategy",
+    "GoldPredictionSignal",
+    "LeaseRecord",
+    "MacroSeriesPoint",
+    "ModelBacktestMetric",
+    "ModelPillar",
+    "PropertyMaster",
+    "PropertySector",
+    "PublicPrivateBenchmarkPoint",
+    "RiskTier",
+    "SelfStorageFacilityMetrics",
+    "SeniorLivingFacilityMetrics",
+    "StorageTenantCohort",
+    "UnderwritingArchiveRecord",
+    "VendorSubmarketSnapshot",
+]
