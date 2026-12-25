@@ -1,0 +1,77 @@
+// =============================================================================
+// Institutional PERE Predictive Analytics — Thin Power BI DAX Measure Pack
+// =============================================================================
+// RULE: Zero statistical or ML calculations in DAX. Every measure below is a
+// thin aggregation over pre-computed GOLD_* views from Snowflake or DuckDB.
+
+// --- Portfolio Scale & Risk Counts ---
+Total AUM ($B) =
+DIVIDE( SUM( dim_property[gav_usd] ), 1000000000 )
+
+Red Landmine Alerts =
+CALCULATE( COUNTROWS( fact_gold_signals ), fact_gold_signals[risk_tier] = "red" )
+
+Alpha Opportunity Signals =
+CALCULATE( COUNTROWS( fact_gold_signals ), fact_gold_signals[risk_tier] = "opportunity" )
+
+// --- Pillar 1: Landmine Radar ---
+Expected Refi Equity Cure ($M) =
+DIVIDE( SUM( fact_debt_maturity_cliff[expected_equity_cure_usd] ), 1000000 )
+
+P90 Tail Equity Cure ($M) =
+DIVIDE( SUM( fact_debt_maturity_cliff[p90_equity_cure_usd] ), 1000000 )
+
+Debt Maturing 2027-2028 ($B) =
+DIVIDE(
+    CALCULATE(
+        SUM( fact_debt_maturity_cliff[principal_balance_usd] ),
+        fact_debt_maturity_cliff[maturity_year] IN { 2027, 2028 }
+    ),
+    1000000000
+)
+
+Senior Living 2Q Distress VaR ($M) =
+DIVIDE( SUM( fact_senior_living_distress[value_at_risk_usd] ), 1000000 )
+
+// --- Pillar 2: Alpha Discovery & External CMBS Sourcing ---
+High-Conviction CMBS Rescue Pipeline ($B) =
+DIVIDE(
+    CALCULATE(
+        SUM( fact_cmbs_distressed_sourcing[loan_balance_usd] ),
+        fact_cmbs_distressed_sourcing[sourcing_quadrant] = "High-Conviction Rescue / Buy"
+    ),
+    1000000000
+)
+
+Weighted Operator Alpha (bps/yr) =
+DIVIDE(
+    SUMX( dim_operator_alpha, dim_operator_alpha[eb_alpha_ann_bps] * dim_operator_alpha[total_gav_usd] ),
+    SUM( dim_operator_alpha[total_gav_usd] )
+)
+
+// --- Pillar 3: Operational Levers ---
+Self-Storage ECRI Annual NOI Lift ($M) =
+DIVIDE( SUM( fact_self_storage_ecri[annual_noi_lift_usd] ), 1000000 )
+
+Self-Storage ECRI Value Creation ($M) =
+DIVIDE( SUM( fact_self_storage_ecri[value_creation_at_55cap_usd] ), 1000000 )
+
+Recoverable Senior Living EBITDAR ($M) =
+DIVIDE( SUM( fact_senior_living_margin[total_ebitdar_lift_usd] ), 1000000 )
+
+Flagged Low-ROI Value-Add CapEx ($M) =
+DIVIDE(
+    CALCULATE(
+        SUM( fact_value_add_capex_did[reno_capex_usd] ),
+        fact_value_add_capex_did[risk_tier] = "red"
+    ),
+    1000000
+)
+
+// --- Pillar 4: Underwriting Calibration ---
+Avg Deal-Team IRR Miss (bps) =
+AVERAGE( fact_ic_bias_team_audit[avg_irr_miss_bps] )
+
+// --- Row-Level Security (RLS) Role Filter Example ---
+// Create Role 'Fund_Manager_RLS' on dim_property & fact_gold_signals:
+// [fund_id] IN CALCULATETABLE( VALUES( dim_user_fund_access[fund_id] ), dim_user_fund_access[user_email] = USERPRINCIPALNAME() )

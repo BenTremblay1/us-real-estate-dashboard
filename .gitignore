@@ -32,13 +32,19 @@ data/04_gold/*
 *.csv
 *.xlsx
 *.xls
+!outputs/templates/*.xlsx
 
 # BI Exports & Scratch Outputs
 outputs/bi_exports/*
 !outputs/bi_exports/README.md
 !outputs/bi_exports/powerbi_tableau_setup.sql
+!outputs/bi_exports/powerbi_dax_measures.dax
+!outputs/bi_exports/powerbi_executive_theme.json
+!outputs/bi_exports/BI_INTEGRATION_PLAYBOOK.md
 outputs/ic_memos/*
 !outputs/ic_memos/README.md
+!outputs/ic_memos/generate_ic_pack.py
+!outputs/ic_memos/Quarterly_IC_Decision_Brief.md
 
 # Notebooks & OS
 .ipynb_checkpoints/

@@ -23,6 +23,8 @@ analytics = [
     "scikit-learn>=1.5",
     "lightgbm>=4.3",
     "lifelines>=0.28",
+    "shap>=0.45",
+    "openpyxl>=3.1",
     "requests>=2.31",
     "pyyaml>=6.0",
 ]

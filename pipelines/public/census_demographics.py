@@ -151,7 +151,7 @@ def run_ingestion(data_root: Path | str = "data") -> dict[str, Any]:
         rows = fetch_census_msa_acs(year=2023)
         if not rows:
             raise ValueError("Census API returned 0 rows.")
-    except Exception as exc:
+    except (OSError, ValueError) as exc:
         print(f"[CENSUS] Warning: live Census fetch unavailable ({exc}); using fallback.")
         rows = _fallback_msa_demographics()
         mode = "OFFLINE_FALLBACK"
@@ -167,8 +167,8 @@ def run_ingestion(data_root: Path | str = "data") -> dict[str, Any]:
         import pandas as pd
 
         pd.DataFrame(rows).to_parquet(out_dir / "census_msa_demographics.parquet", index=False)
-    except Exception:
-        pass
+    except (ImportError, OSError) as exc:
+        print(f"[CENSUS] Skipping optional Parquet export ({exc})")
 
     print(f"[CENSUS] Mode={mode} | MSAs={len(rows)} -> {jsonl_path}")
     return {"mode": mode, "records": len(rows), "path": str(jsonl_path)}

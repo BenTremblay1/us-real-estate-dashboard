@@ -510,9 +510,14 @@ def generate_all(output_dir: Path | str = "data/02_staged/synthetic", seed: int 
             )
             fin_rows.append(fin.model_dump())
 
-            # ARGUS Appraisal snapshot (lagged smoothing on appraisals!)
+            # ARGUS Appraisal snapshot (lagged smoothing on capital appreciation = total return - quarterly income yield)
             ncreif_r = sector_ncreif_lookup.get((sec, t), 0.01)
-            prev_appraised = max(prev_appraised * (1.0 + ncreif_r + 0.4 * meta["true_op_alpha"]), p["gav_usd"] * 0.45)
+            q_income_yield = base_cap / 4.0
+            ncreif_apprec = ncreif_r - q_income_yield
+            prev_appraised = max(
+                prev_appraised * (1.0 + ncreif_apprec + 0.55 * meta["true_op_alpha"] + 0.35 * meta["true_asset_alpha"]),
+                p["gav_usd"] * 0.45,
+            )
             t10 = float(macro_df.loc[t, "treasury_10y_pct"]) / 100.0
             exit_cap_argus = float(np.clip(base_cap + 0.003 + 0.18 * (t10 - 0.035), 0.042, 0.10))
             argus = ArgusValuationSnapshot(
@@ -751,6 +756,38 @@ def generate_all(output_dir: Path | str = "data/02_staged/synthetic", seed: int 
         )
         uw_rows.append(uw.model_dump())
 
+    # 6. External Market CMBS Maturities (Moody's/Trepp surveillance proxy for Model 1.6 Distressed Sourcing)
+    cmbs_rows: list[dict[str, Any]] = []
+    for c_i in range(60):
+        sm = submarket_defs[c_i % len(submarket_defs)]
+        sec = sm["sector"]
+        bal = round(float(rng.uniform(45e6, 290e6)), -5)
+        # Mix of broken-capital-stack assets in strong submarkets (true rescue-capital alpha!)
+        # and structurally broken office/overbuilt assets (value traps!)
+        over_levered = (c_i % 3 != 0)
+        dy_init = float(rng.uniform(0.056, 0.082)) if over_levered else float(rng.uniform(0.085, 0.112))
+        noi_cmbs = round(bal * dy_init, 0)
+        mat_yr = int(rng.choice([2027, 2027, 2028, 2028, 2029]))
+        mat_mo = int(rng.choice([3, 6, 9, 12]))
+        mat_day = {3: 31, 6: 30, 9: 30, 12: 31}[mat_mo]
+        in_ss = bool(dy_init < 0.072 or (sec == PropertySector.OFFICE and c_i % 2 == 0))
+        cmbs_rows.append(
+            {
+                "cmbs_loan_id": f"CMBS-2027-{c_i + 1:03d}",
+                "property_name": f"External {sm['submarket_name']} {sec.value.replace('_', ' ').title()} #{c_i + 1:02d}",
+                "sector": sec.value,
+                "metro_name": sm["metro_name"],
+                "cbsa_code": sm["cbsa_code"],
+                "submarket_id": sm["submarket_id"],
+                "loan_balance_usd": bal,
+                "in_place_noi_usd": noi_cmbs,
+                "coupon_pct": round(float(rng.uniform(0.036, 0.052)), 4),  # legacy low-rate 2017-2022 CMBS debt!
+                "maturity_date": date(mat_yr, mat_mo, mat_day),
+                "special_servicing_flag": in_ss,
+                "delinquency_status": "60+ Days / Special Servicing" if in_ss else "Current (Maturity Watch)",
+            }
+        )
+
     tables: dict[str, pd.DataFrame] = {
         "properties": pd.DataFrame(properties),
         "financials": pd.DataFrame(fin_rows),
@@ -763,6 +800,7 @@ def generate_all(output_dir: Path | str = "data/02_staged/synthetic", seed: int 
         "public_private_benchmarks": pd.DataFrame(benchmark_rows),
         "leases": pd.DataFrame(lease_rows),
         "underwriting_archive": pd.DataFrame(uw_rows),
+        "external_cmbs_maturities": pd.DataFrame(cmbs_rows),
         "macro_quarters": macro_df,
     }
 

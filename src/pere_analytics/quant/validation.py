@@ -1,18 +1,23 @@
-"""Leakage-proof walk-forward temporal validation with embargo gaps.
+"""Leakage-proof temporal walk-forward & spatial-block cross-validation.
 
 Random K-fold cross-validation severely overstates accuracy on commercial real estate
-panel datasets due to serial correlation, macro regime clustering, and multi-quarter
-forward targets (e.g., predicting 4-quarter forward NOI growth). Always validate models
-using expanding-window walk-forward splits with an explicit embargo gap equal to at least
-the forecast horizon.
+panel datasets due to:
+  1. Temporal serial correlation & overlapping multi-quarter forward targets.
+  2. Spatial spillover across neighboring submarkets within the same MSA.
+
+Always validate time-series/panel models with ``walk_forward_splits`` (expanding window
+with explicit embargo gap >= forecast horizon - 1) and cross-validate geographic models
+with ``spatial_block_splits`` (Leave-Metro-Group-Out) to verify unseen-market skill.
 """
 
 from __future__ import annotations
 
+from collections.abc import Hashable, Sequence
 from dataclasses import dataclass
-from typing import Sequence, TypeVar
+from typing import TypeVar
 
 T = TypeVar("T")
+G = TypeVar("G", bound=Hashable)
 
 
 @dataclass(frozen=True)
@@ -23,6 +28,15 @@ class WalkForwardSplit:
     train_periods: tuple[object, ...]
     embargo_periods: tuple[object, ...]
     test_periods: tuple[object, ...]
+
+
+@dataclass(frozen=True)
+class SpatialBlockSplit:
+    """Single spatial-block fold holding out entire metros/CBSAs to test geo generalization."""
+
+    fold: int
+    train_groups: tuple[object, ...]
+    test_groups: tuple[object, ...]
 
 
 def walk_forward_splits(
@@ -81,4 +95,37 @@ def walk_forward_splits(
             f"embargo={embargo_periods}, test_window={test_window}."
         )
 
+    return splits
+
+
+def spatial_block_splits(
+    unique_groups: Sequence[G],
+    n_folds: int = 4,
+) -> list[SpatialBlockSplit]:
+    """Generate deterministic K-fold spatial block splits over unique metros/CBSAs.
+
+    Guarantees zero geographic leakage: all properties or submarkets within a held-out
+    MSA/CBSA appear exclusively in the validation set for that fold.
+    """
+    groups = list(dict.fromkeys(unique_groups))
+    if len(groups) < 2:
+        raise ValueError("Need at least 2 unique spatial groups for spatial block CV.")
+    k = min(max(2, n_folds), len(groups))
+
+    buckets: list[list[G]] = [[] for _ in range(k)]
+    for idx, grp in enumerate(groups):
+        buckets[idx % k].append(grp)
+
+    splits: list[SpatialBlockSplit] = []
+    for fold_idx in range(k):
+        test_g = tuple(buckets[fold_idx])
+        test_set = set(test_g)
+        train_g = tuple(g for g in groups if g not in test_set)
+        splits.append(
+            SpatialBlockSplit(
+                fold=fold_idx + 1,
+                train_groups=train_g,
+                test_groups=test_g,
+            )
+        )
     return splits
