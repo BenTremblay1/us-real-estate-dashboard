@@ -9,9 +9,10 @@ from __future__ import annotations
 
 import json
 import os
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable, Sequence, TypeVar
+from typing import TypeVar
 
 from pydantic import BaseModel
 
@@ -29,7 +30,7 @@ class WarehouseConfig:
     role: str = "PERE_ANALYTICS_ROLE"
 
     @classmethod
-    def from_env(cls) -> "WarehouseConfig":
+    def from_env(cls) -> WarehouseConfig:
         required = [
             "SNOWFLAKE_ACCOUNT",
             "SNOWFLAKE_USER",
@@ -38,7 +39,7 @@ class WarehouseConfig:
         ]
         missing = [var for var in required if not os.getenv(var)]
         if missing:
-            raise EnvironmentError(
+            raise OSError(
                 f"Missing Snowflake environment variables: {', '.join(missing)}"
             )
         return cls(

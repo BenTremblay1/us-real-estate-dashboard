@@ -11,7 +11,6 @@ from __future__ import annotations
 
 from datetime import date
 from enum import StrEnum
-from typing import Optional
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -60,7 +59,7 @@ class PointInTimeRecord(BaseModel):
     )
 
     @model_validator(mode="after")
-    def _validate_point_in_time(self) -> "PointInTimeRecord":
+    def _validate_point_in_time(self) -> PointInTimeRecord:
         if self.available_date < self.period_end_date:
             raise ValueError(
                 f"available_date ({self.available_date}) cannot precede "
@@ -79,21 +78,21 @@ class PropertyMaster(BaseModel):
     sector: PropertySector
     metro_name: str = Field(default="Unknown Metro")
     cbsa_code: str = Field(..., description="5-digit OMB CBSA / MSA code.")
-    submarket_id: Optional[str] = None
-    census_tract_fips: Optional[str] = None
+    submarket_id: str | None = None
+    census_tract_fips: str | None = None
     latitude: float = Field(..., ge=-90.0, le=90.0)
     longitude: float = Field(..., ge=-180.0, le=180.0)
-    year_built: Optional[int] = Field(default=None, ge=1850, le=2035)
+    year_built: int | None = Field(default=None, ge=1850, le=2035)
     asset_class: str = Field(default="A", description="A | B | C")
     gav_usd: float = Field(default=100_000_000.0, gt=0, description="Gross Asset Value ($).")
-    net_rentable_sqft: Optional[float] = Field(default=None, gt=0)
-    units_or_beds: Optional[int] = Field(default=None, gt=0)
-    operator_id: Optional[str] = Field(
+    net_rentable_sqft: float | None = Field(default=None, gt=0)
+    units_or_beds: int | None = Field(default=None, gt=0)
+    operator_id: str | None = Field(
         default=None, description="External JV partner or operating manager ID."
     )
-    operator_name: Optional[str] = None
-    costar_property_id: Optional[str] = None
-    cms_ccn: Optional[str] = Field(
+    operator_name: str | None = None
+    costar_property_id: str | None = None
+    cms_ccn: str | None = Field(
         default=None, description="CMS Certification Number for Healthcare/SNF."
     )
     fema_hazard_score: float = Field(
@@ -113,8 +112,8 @@ class FinancialPeriod(PointInTimeRecord):
     opex_payroll_and_agency: float = Field(default=0.0, ge=0)
     opex_other: float = Field(default=0.0, ge=0)
     noi_actual: float
-    noi_budget: Optional[float] = None
-    noi_underwritten: Optional[float] = None
+    noi_budget: float | None = None
+    noi_underwritten: float | None = None
     capex_spent: float = Field(default=0.0, ge=0)
     occupancy_rate: float = Field(default=0.92, ge=0.0, le=1.0)
     renovated_flag: bool = Field(default=False)
@@ -142,10 +141,10 @@ class DebtTranche(BaseModel):
         ...,
         description="Fixed coupon in bps if fixed; spread over SOFR in bps if floating.",
     )
-    sofr_cap_strike_bps: Optional[float] = Field(default=None, ge=0)
-    sofr_cap_expiry_date: Optional[date] = None
+    sofr_cap_strike_bps: float | None = Field(default=None, ge=0)
+    sofr_cap_expiry_date: date | None = None
     maturity_date: date
-    amortization_years: Optional[int] = Field(
+    amortization_years: int | None = Field(
         default=None, description="None indicates Interest-Only (IO)."
     )
     covenant_min_dscr: float = Field(default=1.20, gt=0)
@@ -179,7 +178,7 @@ class SelfStorageFacilityMetrics(PointInTimeRecord):
     ecri_avg_increase_pct: float = Field(default=0.0)
     move_ins: int = Field(default=0, ge=0)
     move_outs: int = Field(default=0, ge=0)
-    trade_area_3mi_sf_per_capita: Optional[float] = Field(default=None, gt=0)
+    trade_area_3mi_sf_per_capita: float | None = Field(default=None, gt=0)
 
 
 class SeniorLivingFacilityMetrics(PointInTimeRecord):
@@ -194,12 +193,12 @@ class SeniorLivingFacilityMetrics(PointInTimeRecord):
         default=0.85, ge=0.0, le=1.0, description="Billed vs. assessed resident acuity capture."
     )
     ebitdar_margin: float = Field(..., ge=-1.0, le=1.0)
-    ebitdar_coverage_ratio: Optional[float] = Field(default=None, ge=0.0)
+    ebitdar_coverage_ratio: float | None = Field(default=None, ge=0.0)
     agency_labor_pct_of_payroll: float = Field(..., ge=0.0, le=1.0)
-    rn_turnover_annualized: Optional[float] = Field(default=None, ge=0.0)
+    rn_turnover_annualized: float | None = Field(default=None, ge=0.0)
     local_rn_wage_yoy_pct: float = Field(default=0.04)
-    cms_overall_star_rating: Optional[int] = Field(default=None, ge=1, le=5)
-    cms_deficiency_count_12m: Optional[int] = Field(default=None, ge=0)
+    cms_overall_star_rating: int | None = Field(default=None, ge=1, le=5)
+    cms_deficiency_count_12m: int | None = Field(default=None, ge=0)
 
 
 class VendorSubmarketSnapshot(PointInTimeRecord):
@@ -335,18 +334,18 @@ class GoldPredictionSignal(BaseModel):
     pillar: ModelPillar
     entity_type: str = Field(..., description="property | submarket | operator | fund | loan | sector")
     entity_id: str
-    entity_name: Optional[str] = None
-    fund_id: Optional[str] = None
-    sector: Optional[str] = None
+    entity_name: str | None = None
+    fund_id: str | None = None
+    sector: str | None = None
     as_of_date: date
     horizon_quarters: int = Field(..., ge=0)
     metric_name: str
     point_estimate: float
-    lower_bound_p10: Optional[float] = None
-    upper_bound_p90: Optional[float] = None
-    benchmark_value: Optional[float] = None
-    alpha_or_gap: Optional[float] = None
+    lower_bound_p10: float | None = None
+    upper_bound_p90: float | None = None
+    benchmark_value: float | None = None
+    alpha_or_gap: float | None = None
     risk_tier: RiskTier
     primary_driver: str = Field(..., description="Plain-English real estate explanation.")
     recommended_action: str = Field(..., description="Concrete IC/AM intervention.")
-    estimated_dollar_impact: Optional[float] = None
+    estimated_dollar_impact: float | None = None

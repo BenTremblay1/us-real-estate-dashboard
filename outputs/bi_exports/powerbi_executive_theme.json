@@ -1,0 +1,28 @@
+{
+  "name": "Institutional PERE Executive Analytics Theme",
+  "dataColors": [
+    "#1D4ED8",
+    "#0F766E",
+    "#D97706",
+    "#B91C1C",
+    "#475569",
+    "#6366F1",
+    "#059669",
+    "#9333EA"
+  ],
+  "background": "#F8FAFC",
+  "foreground": "#0F172A",
+  "tableAccent": "#1D4ED8",
+  "good": "#15803D",
+  "neutral": "#B45309",
+  "bad": "#B91C1C",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#FFFFFF" } } }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E2E8F0" } }, "radius": 8 }],
+        "title": [{ "fontColor": { "solid": { "color": "#0F172A" } }, "fontSize": 11, "fontFamily": "Segoe UI Semibold" }]
+      }
+    }
+  }
+}

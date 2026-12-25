@@ -130,7 +130,7 @@ def run_ingestion(data_root: Path | str = "data") -> dict[str, Any]:
         rows = _normalize_cms_rows(raw)
         if not rows:
             raise ValueError("CMS API returned 0 normalized records.")
-    except Exception as exc:
+    except (OSError, ValueError) as exc:
         print(f"[CMS] Warning: live CMS fetch unavailable ({exc}); using calibrated benchmarks.")
         rows = _fallback_cms_state_benchmarks()
         mode = "OFFLINE_FALLBACK"
@@ -147,8 +147,8 @@ def run_ingestion(data_root: Path | str = "data") -> dict[str, Any]:
 
         df = pd.DataFrame(rows)
         df.to_parquet(out_dir / "cms_senior_providers.parquet", index=False)
-    except Exception:
-        pass
+    except (ImportError, OSError) as exc:
+        print(f"[CMS] Skipping optional Parquet export ({exc})")
 
     print(f"[CMS] Mode={mode} | Facilities={len(rows)} -> {jsonl_path}")
     return {"mode": mode, "records": len(rows), "path": str(jsonl_path)}

@@ -17,8 +17,8 @@ comparing lagged private appraisals to real-time public REITs / CompStak signals
 from __future__ import annotations
 
 import math
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Optional, Sequence
 
 
 @dataclass(frozen=True)
@@ -68,7 +68,7 @@ def estimate_smoothing_alpha(
 
 def geltner_desmooth(
     reported_returns: Sequence[float],
-    alpha: Optional[float] = None,
+    alpha: float | None = None,
 ) -> DesmoothResult:
     """Apply Geltner first-order desmoothing to a periodic appraisal return series.
 

@@ -197,7 +197,7 @@ def run_ingestion(
             if pts:
                 all_points.extend(pts)
                 live_series += 1
-        except Exception as exc:
+        except (OSError, ValueError) as exc:
             print(f"[FRED] Warning: failed to fetch {series_id}: {exc}")
             if idx == 0 and not api_key:
                 print("[FRED] Switching immediately to calibrated offline baseline.")
@@ -221,8 +221,8 @@ def run_ingestion(
         df = pd.DataFrame([p.model_dump() for p in all_points])
         pq_path = Path(data_root) / "02_staged" / "public" / "fred_macro.parquet"
         df.to_parquet(pq_path, index=False)
-    except Exception:
-        pass
+    except (ImportError, OSError) as exc:
+        print(f"[FRED] Skipping optional Parquet export ({exc})")
 
     print(
         f"[FRED] Mode={mode} | Series={live_series}/{len(CRE_FRED_BASKET)} "
